@@ -18,7 +18,7 @@ const Defaultchatpage = () => {
                 <div className="mt-8 flex items-center gap-3">
                     <div className="h-px w-10 bg-white/10" />
                     <span className="text-xs text-gray-500">
-                        CONNECT • CHAT • ECHO
+                        CONNECT • CHAT • FLICK
                     </span>
                     <div className="h-px w-10 bg-white/10" />
                 </div>

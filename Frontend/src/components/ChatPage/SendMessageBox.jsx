@@ -92,7 +92,7 @@ const SendMessageBox = ({ selectedUser, replyTo, setReplyTo }) => {
                         </>)
                 }
             </div>
-            <div className='relative fixed-bottom bg-[#070606] w-full  flex  border border-[#8F8F8F]/30 px-5 h-fit '>
+            <div className='relative bg-[#070606] w-full  flex  border border-[#8F8F8F]/30 px-5 h-fit '>
                 {
                     image && (
                         <div className='absolute -top-22'>
