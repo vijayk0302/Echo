@@ -12,7 +12,7 @@ import { FaChevronLeft } from "react-icons/fa";
 import { useNavigate } from 'react-router-dom'
 
 const ChatPage = () => {
-    const navigate= useNavigate()
+    const navigate = useNavigate()
     const dispatch = useDispatch()
     const { selectedUser } = useSelector(state => state.user)
     const [inboxData, setInboxData] = useState([])
@@ -34,7 +34,7 @@ const ChatPage = () => {
                 ${selectedUser ? "hidden sm:flex" : "flex"}  `} >
                 <div className='flex justify-between h-20 items-center px-5 py-5 shrink-0 border-b border-[#8F8F8F]/30'>
                     <div className='flex gap-5'>
-                        <button className='sm:hidden' onClick={()=>navigate(-1)} >
+                        <button className='sm:hidden' onClick={() => navigate(-1)} >
                             <FaChevronLeft />
                         </button>
                         <h1 className='text-3xl sm:text-4xl font-bold'>Inbox</h1>
@@ -67,10 +67,16 @@ const ChatPage = () => {
                 } flex-col`}>
                 {
                     selectedUser ? (
-                        <div className='w-full h-full flex flex-col pb-15 sm:pb-0 relative echo-scrollbar'>
-                            <ChatNav selectedUser={selectedUser} />
-                            <Messages selectedUser={selectedUser} replyTo={replyTo} setReplyTo={setReplyTo} />
-                            <SendMessageBox selectedUser={selectedUser} replyTo={replyTo} setReplyTo={setReplyTo} />
+                        <div className='w-full h-full min-h-0 flex flex-col pb-16 sm:pb-0 relative  overflow-hidden echo-scrollbar'>
+                            <div className='shrink-0'>
+                                <ChatNav selectedUser={selectedUser} />
+                            </div>
+                            <div className='flex-1 min-h-0 overflow-y-auto'>
+                                <Messages selectedUser={selectedUser} replyTo={replyTo} setReplyTo={setReplyTo} />
+                            </div>
+                            <div className='shrink-0'>
+                                <SendMessageBox selectedUser={selectedUser} replyTo={replyTo} setReplyTo={setReplyTo} />
+                            </div>
                         </div>) : (
                         <Defaultchatpage />
                     )

@@ -106,7 +106,7 @@ const Messages = ({ selectedUser, replyTo, setReplyTo }) => {
 
 
     return (
-        <div className="flex-1 min-h-0 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto">
             <div className="flex flex-col justify-end gap-2 px-6 py-4 min-h-full">
                 {
                     messages.length === 0 ? (
